@@ -1,0 +1,76 @@
+brand_id,brand_name_en,brand_name_ar,drug_id,form,strength,manufacturer,search_terms
+concor5,Concor,كونكور,bisoprolol,tablet,5 mg,Merck,كونكور ٥|concor 5
+concor10,Concor,كونكور,bisoprolol,tablet,10 mg,Merck,concor 10
+marevan5,Marevan,ماريفان,warfarin,tablet,5 mg,Amriya,ماريفان ٥
+aspirin_protect,Aspirin Protect,أسبرين بروتكت,aspirin,tablet,100 mg,Bayer,اسبرين بروتكت|aspirin protect 100
+jusprin,Jusprin,جاسبرين,aspirin,tablet,81 mg,America Pharma,jusprin 81
+plavix,Plavix,بلافكس,clopidogrel,tablet,75 mg,Sanofi,clopidex|بلافيدكس
+brufen,Brufen,بروفين,ibuprofen,tablet,400 mg,Abbott,بروفين ٤٠٠|brufen 600
+cataflam,Cataflam,كاتافلام,diclofenac,tablet,50 mg,Novartis,كتافلام
+voltaren,Voltaren,فولتارين,diclofenac,tablet,50 mg,Novartis,فولتارين ٥٠
+ketolac,Ketolac,كيتولاك,ketorolac,ampoule,30 mg,Amriya,كيتولاك امبول
+naprosyn,Naprosyn,نابروسين,naproxen,tablet,500 mg,Roche,
+panadol,Panadol,بنادول,paracetamol,tablet,500 mg,GSK,بانادول|panadol extra
+adol,Adol,أدول,paracetamol,tablet,500 mg,Julphar,ادول ٥٠٠
+paramol,Paramol,بارامول,paracetamol,tablet,500 mg,Alexandria Pharma,بارامول
+tramal,Tramal,ترامال,tramadol,capsule,50 mg,Grünenthal,ترامال ٥٠
+renitec,Renitec,رينيتك,enalapril,tablet,20 mg,MSD,رينيتك ٢٠|renitec 10
+capoten,Capoten,كابوتين,captopril,tablet,25 mg,Bristol-Myers Squibb,
+cozaar,Cozaar,كوزار,losartan,tablet,50 mg,MSD,كوزار ٥٠
+aldactone,Aldactone,ألدكتون,spironolactone,tablet,25 mg,Pfizer,الدكتون
+lasix,Lasix,لازيكس,furosemide,tablet,40 mg,Sanofi,لازيكس ٤٠
+esidrex,Esidrex,إسيدريكس,hydrochlorothiazide,tablet,25 mg,Novartis,
+betaloc,Betaloc,بيتالوك,metoprolol,tablet,50 mg,AstraZeneca,بيتالوك زوك
+isoptin,Isoptin,إيزوبتين,verapamil,tablet,80 mg,Abbott,ايزوبتين ٨٠
+norvasc,Norvasc,نورفاسك,amlodipine,tablet,5 mg,Pfizer,نورفاسك ١٠
+lanoxin,Lanoxin,لانوكسين,digoxin,tablet,0.25 mg,Aspen,لانوكسين ٠.٢٥
+cordarone,Cordarone,كوردارون,amiodarone,tablet,200 mg,Sanofi,كوردارون
+zocor,Zocor,زوكور,simvastatin,tablet,20 mg,MSD,زوكور ٤٠
+lipitor,Lipitor,ليبيتور,atorvastatin,tablet,20 mg,Pfizer,ليبيتور ٤٠
+glucophage,Glucophage,جلوكوفاج,metformin,tablet,850 mg,Merck,جلوكوفاج ٥٠٠|جلوكوفاج ١٠٠٠
+amaryl,Amaryl,أمريل,glimepiride,tablet,2 mg,Sanofi,اماريل
+lantus,Lantus,لانتوس,insulin_glargine,pen,100 IU/mL,Sanofi,
+euthyrox,Euthyrox,إيوثيروكس,levothyroxine,tablet,50 mcg,Merck,التروكسين|euthyrox 100
+losec,Losec,لوزيك,omeprazole,capsule,20 mg,AstraZeneca,لوسيك|omeprazole 20
+controloc,Controloc,كونترولوك,pantoprazole,tablet,40 mg,Takeda,كونترولوك ٤٠
+amoxil,Amoxil,أموكسيل,amoxicillin,capsule,500 mg,GSK,اموكسيل ٥٠٠
+hibiotic,Hibiotic,هيبيوتيك,amoxicillin_clavulanate,tablet,457 mg,Medical Union,هابيوتك|hibiotic 457
+augmentin,Augmentin,أوجمنتين,amoxicillin_clavulanate,tablet,1 g,GSK,اوجمنتين ١ جم
+ceporex,Ceporex,سيفوركس,cephalexin,capsule,500 mg,GSK,
+zithromax,Zithromax,زيثروماكس,azithromycin,tablet,500 mg,Pfizer,زيثروماكس ٥٠٠
+klacid,Klacid,كلاسيد,clarithromycin,tablet,500 mg,Mylan,كلاسيد ٥٠٠
+ciprobay,Ciprobay,سيبروباي,ciprofloxacin,tablet,500 mg,Bayer,سيبروكسين|cipro 500
+tavanic,Tavanic,تافانيك,levofloxacin,tablet,500 mg,Sanofi,تافانيك ٥٠٠
+flagyl,Flagyl,فلاجيل,metronidazole,tablet,500 mg,Sanofi,فلاجيل ٥٠٠
+septrin,Septrin,سيبتريم,cotrimoxazole,tablet,480 mg,GSK,سيبتريم فورت
+diflucan,Diflucan,ديفلوكان,fluconazole,capsule,150 mg,Pfizer,ديفلوكان ١٥٠
+rimactane,Rimactane,ريماكتان,rifampicin,capsule,300 mg,Sanofi,
+zoloft,Zoloft,زولوفت,sertraline,tablet,50 mg,Pfizer,زولوفت ٥٠
+prozac,Prozac,بروزاك,fluoxetine,capsule,20 mg,Eli Lilly,بروزاك ٢٠
+cipram,Cipram,سيبرام,citalopram,tablet,20 mg,Lundbeck,
+tryptizol,Tryptizol,تريبتيزول,amitriptyline,tablet,25 mg,MSD,تربتيزول
+tegretol,Tegretol,تيجريتول,carbamazepine,tablet,200 mg,Novartis,تيجريتول ٢٠٠
+zyloric,Zyloric,زيلوريك,allopurinol,tablet,100 mg,GSK,زيلوريك ٣٠٠
+imuran,Imuran,إيميوران,azathioprine,tablet,50 mg,Aspen,ايميوران ٥٠
+methotrexate_ebewe,Methotrexate-Ebewe,ميثوتريكسات إيبيڤي,methotrexate,tablet,2.5 mg,Ebewe,ميثوتريكسات ٢.٥
+lithium_carbonate_300,Lithium Carbonate,ليثيوم كربونات,lithium,tablet,300 mg,Amriya,ليثيوم ٣٠٠
+hostacortin,Hostacortin,هوستاكورتين,prednisolone,tablet,5 mg,Sanofi,هوستاكورتين اتش
+solupred,Solupred,سولوبريد,prednisolone,tablet,20 mg,Sanofi,سولوبريد ٢٠
+viagra,Viagra,فياجرا,sildenafil,tablet,50 mg,Pfizer,فياجرا ٥٠|vigorex
+isoket,Isoket,إيزوكيت,isosorbide_dinitrate,tablet,10 mg,UCB,ايزوكيت ١٠
+zofran,Zofran,زوفران,ondansetron,tablet,8 mg,GSK,زوفران ٤
+sirdalud,Sirdalud,سيردالود,tizanidine,tablet,4 mg,Novartis,سيردالود ٢
+euphyllin,Euphyllin,إيفيلين,theophylline,tablet,200 mg,Takeda,يوفيلين
+ovral,Ovral,أوفرال,ethinylestradiol_levonorgestrel,tablet,0.5/0.05 mg,Pfizer,اوفرال|حبوب منع الحمل
+calcium_sandoz,Calcium Sandoz,كالسيوم ساندوز,calcium_carbonate,tablet,500 mg,Novartis,كالسيوم
+ferrofol,Ferrofol,فيروفول,ferrous_sulfate,tablet,200 mg,Amriya,حديد|ferrous
+valium,Valium,فاليوم,diazepam,tablet,5 mg,Roche,فاليوم ٥|valium 5
+cetamol,Cetamol,سيتامول,paracetamol,tablet,500 mg,Medical Union,سيتامول ٥٠٠|cetamol 500
+aspocid,Aspocid,أسبوسيد,aspirin,tablet,75 mg,Alexandria Pharma,اسپوسيد ٧٥|aspocid 75
+ibufen,Ibufen,إيبوفين,ibuprofen,tablet,400 mg,Amriya,ايبوفين ٤٠٠|ibufen 600
+cidophage,Cidophage,سيدوفاج,metformin,tablet,500 mg,CID,سيدوفاج ٥٠٠|cidophage 850
+eltroxin,Eltroxin,إلتروكسين,levothyroxine,tablet,50 mcg,GSK,التروكسين ٥٠|eltroxin 100
+emox,E-Mox,إي موكس,amoxicillin,capsule,500 mg,EIPICO,ايموكس ٥٠٠|e mox 500
+amrizole,Amrizole,أمريزول,metronidazole,tablet,250 mg,Amriya,امريزول ٢٥٠|amrizole 500
+plagrel,Plagrel,بلاجريل,clopidogrel,tablet,75 mg,EVA Pharma,بلاجريل ٧٥|plagrel 75
+spiractin,Spiractin,سبيركتين,spironolactone,tablet,25 mg,October Pharma,سبيركتين ٢٥|spiractin 100
