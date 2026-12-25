@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.full_name }} · MedSafe{% endblock %}
+{% block content %}
+{% set here = '/patients/' ~ patient.patient_id %}
+<div class="page-head">
+  <div>
+    <div class="big-name">{{ patient.full_name }} <span class="ar muted" style="font-size:15px">{{ patient.name_ar }}</span></div>
+    <p class="lede">
+      {{ patient.age }} years · {{ patient.sex }} · eGFR {{ patient.egfr }} mL/min ·
+      {{ patient.weight_kg }} kg · {{ patient.phone }}
+    </p>
+    <p class="lede">{{ patient.conditions }}</p>
+  </div>
+  <div class="pill-row">
+    <span class="chip {{ sev_css.get('contraindicated') }}">{{ summary.by_severity.contraindicated }} contraindicated</span>
+    <span class="chip {{ sev_css.get('major') }}">{{ summary.by_severity.major }} major</span>
+    <span class="chip {{ sev_css.get('moderate') }}">{{ summary.by_severity.moderate }} moderate</span>
+    <span class="chip ghost">{{ meds|length }} active meds</span>
+  </div>
+</div>
+
+<div class="grid k2">
+  <div class="stack">
+    <div class="card">
+      <div class="card-head">
+        <h2>Medication profile</h2>
+        <span class="small muted">start date · prescriber</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Medication</th><th>Dose</th><th>Route</th><th>Frequency</th><th>Started</th><th>Prescriber</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for m in meds %}
+          <tr>
+            <td>
+              <strong>{{ m.brand_name_en or m.generic_name }}</strong>
+              {% if m.high_alert %}<span class="chip warn" title="High-alert medication">high alert</span>{% endif %}
+              <div class="small muted">{{ m.generic_name }}{% if m.brand_name_ar %} · <span class="ar">{{ m.brand_name_ar }}</span>{% endif %}</div>
+            </td>
+            <td>{{ m.dose }}</td>
+            <td class="small">{{ m.route }}</td>
+            <td class="small">{{ m.frequency }}</td>
+            <td class="small">{{ m.start_date }}</td>
+            <td class="small">{{ m.prescriber }}</td>
+            <td>
+              <form method="post" action="/patients/{{ patient.patient_id }}/medications/{{ m.med_id }}/stop">
+                <button class="ghost tiny" type="submit" title="Stop this medication and re-run the checks">Stop</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="section-gap"></div>
+      <h3>Add a medication</h3>
+      <form class="inline" method="post" action="/patients/{{ patient.patient_id }}/medications">
+        <label class="field" style="flex:2 1 220px">Brand or generic, Arabic or English
+          <input type="text" name="name" list="brandlist" placeholder="e.g. Concor, كونكور, warfarin" required>
+        </label>
+        <datalist id="brandlist">
+          {% for b in brands %}<option value="{{ b.brand_name_en }} {{ b.strength }}">{{ b.generic_name if b.generic_name else '' }}</option>{% endfor %}
+        </datalist>
+        <label class="field">Dose<input type="text" name="dose" placeholder="5 mg" size="7"></label>
+        <label class="field">Frequency<input type="text" name="frequency" placeholder="once daily" size="11"></label>
+        <label class="field">Route
+          <select name="route"><option>oral</option><option>IV</option><option>IM</option><option>SC</option>
+            <option>topical</option><option>inhaled</option><option>rectal</option><option>sublingual</option></select>
+        </label>
+        <label class="field">Start<input type="date" name="start_date"></label>
+        <label class="field">Prescriber<input type="text" name="prescriber" placeholder="Dr ..." size="14"></label>
+        <button type="submit">Add and check</button>
+      </form>
+      <div class="small muted" style="margin-top:6px">The name is matched against the brand dictionary; the checks run again as soon as the medication is saved.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Allergies</h2><span class="small muted">{{ allergies|length }} recorded</span></div>
+      {% if allergies %}
+        <table>
+          <thead><tr><th>Allergen</th><th>Type</th><th>Reaction</th><th>Severity</th><th>Recorded</th></tr></thead>
+          <tbody>
+          {% for a in allergies %}
+            <tr>
+              <td>{{ a.allergen }}</td>
+              <td class="small">{{ a.kind }}</td>
+              <td class="small">{{ a.reaction }}</td>
+              <td><span class="chip {{ 'sev-contra' if a.severity == 'severe' else 'sev-mod' }}">{{ a.severity }}</span></td>
+              <td class="small">{{ a.recorded_on }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">No allergies recorded.</div>
+      {% endif %}
+      <div class="section-gap"></div>
+      <form class="inline" method="post" action="/patients/{{ patient.patient_id }}/allergies">
+        <label class="field" style="flex:1 1 200px">Allergen (drug, class or free text)
+          <input type="text" name="allergen" placeholder="Penicillin / Aspirin / Sulfonamide" required></label>
+        <label class="field" style="flex:1 1 180px">Reaction<input type="text" name="reaction" placeholder="rash, angioedema"></label>
+        <label class="field">Severity
+          <select name="severity"><option>moderate</option><option>severe</option><option>mild</option></select></label>
+        <button class="ghost" type="submit">Record allergy</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Prescriptions</h2><a class="small" href="/prescriptions/new?patient_id={{ patient.patient_id }}">New →</a></div>
+      {% if prescriptions %}
+        <table>
+          <thead><tr><th>Date</th><th>Prescriber</th><th class="num">Items</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+          {% for r in prescriptions %}
+            <tr>
+              <td class="small">{{ r.prescribed_on }}</td>
+              <td class="small">{{ r.prescriber }}</td>
+              <td class="num">{{ r.item_count }}</td>
+              <td><span class="chip {{ 'ok' if r.status == 'imported' else 'info' }}">{{ r.status }}</span></td>
+              <td><a class="small" href="/prescriptions/{{ r.prescription_id }}">Open</a></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">No prescriptions on file.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="stack" id="interactions">
+    <div class="card">
+      <div class="card-head">
+        <h2>Interaction and safety panel</h2>
+        <span class="small muted">{{ summary.total }} finding(s)</span>
+      </div>
+      <form class="inline" method="post" action="/patients/{{ patient.patient_id }}/check" style="margin-bottom:12px">
+        <label class="field" style="flex:1 1 240px">Screen a candidate drug against this profile
+          <select name="drug_id">
+            <option value="">Choose a drug…</option>
+            {% for d in all_drugs %}<option value="{{ d.drug_id }}" {{ 'selected' if candidate and candidate.drug_id == d.drug_id else '' }}>{{ d.generic_name }}</option>{% endfor %}
+          </select>
+        </label>
+        <button type="submit">Check</button>
+      </form>
+
+      {% if candidate %}
+        <div class="alert-item" style="border-left-color: var(--accent)">
+          <div class="row1">
+            <span class="chip info">Candidate</span>
+            <span class="title">{{ candidate.generic_name }} <span class="ar muted">{{ candidate.name_ar }}</span></span>
+          </div>
+          <div class="small muted" style="margin-top:4px">
+            {{ candidate_findings|length }} finding(s) if added to this profile · not saved
+          </div>
+        </div>
+      {% endif %}
+
+      {% if findings %}
+        {% for f in findings %}
+          {% set a = f.extra.alert %}
+          <div class="alert-item {{ sev_css.get(f.severity) }} {{ 'acked' if a and a.status == 'acknowledged' else '' }}">
+            <div class="row1">
+              <span class="chip {{ sev_css.get(f.severity) }}">{{ f.severity | sev_label }}</span>
+              <span class="chip ghost">{{ f.kind | kind_label }}</span>
+              <span class="title">{{ f.title }}</span>
+              {% if a and a.status == 'acknowledged' %}<span class="chip ok">acknowledged</span>{% endif %}
+            </div>
+            <div class="body">
+              <div class="small">{{ f.detail }}</div>
+              {% if f.mechanism %}<div class="field"><span class="k">Mechanism</span><span>{{ f.mechanism }}</span></div>{% endif %}
+              {% if f.management %}<div class="field"><span class="k">Management</span><span>{{ f.management }}</span></div>{% endif %}
+              {% if f.evidence %}<div class="field"><span class="k">Evidence</span><span class="small muted">{{ f.evidence }}</span></div>{% endif %}
+              <div class="small muted mono">{{ f.rule_id }}</div>
+              {% if a %}
+                {% if a.status == 'acknowledged' %}
+                  <div class="field"><span class="k">Reviewed</span>
+                    <span class="small">{{ a.acknowledged_by }} · {{ a.acknowledged_at }}{% if a.note %} — “{{ a.note }}”{% endif %}</span></div>
+                  <form method="post" action="/alerts/{{ a.alert_id }}/reopen">
+                    <input type="hidden" name="next" value="{{ here }}#interactions">
+                    <button class="ghost tiny" type="submit">Reopen</button>
+                  </form>
+                {% else %}
+                  <form class="inline" method="post" action="/alerts/{{ a.alert_id }}/acknowledge">
+                    <input type="hidden" name="next" value="{{ here }}#interactions">
+                    <input type="text" name="note" placeholder="What you did (e.g. stopped diclofenac, switched to paracetamol)" style="flex:1 1 240px">
+                    <button class="tiny" type="submit">Acknowledge</button>
+                  </form>
+                {% endif %}
+              {% else %}
+                <form class="inline" method="post" action="/patients/{{ patient.patient_id }}/medications/{{ f.extra.med_id or '' }}/stop" hidden></form>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty">No interactions, allergy conflicts, duplicates or renal flags for the current medication list.</div>
+      {% endif %}
+    </div>
+
+    {% if acknowledged %}
+    <div class="card">
+      <div class="card-head"><h2>Acknowledged</h2><span class="small muted">{{ acknowledged|length }}</span></div>
+      {% for a in acknowledged %}
+        <div class="alert-item acked">
+          <div class="row1">
+            <span class="chip {{ sev_css.get(a.severity) }}">{{ a.severity | sev_label }}</span>
+            <span class="title">{{ a.title }}</span>
+          </div>
+          <div class="small muted">{{ a.acknowledged_by }} · {{ a.acknowledged_at }}{% if a.note %} — “{{ a.note }}”{% endif %}</div>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
