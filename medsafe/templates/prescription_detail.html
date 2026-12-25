@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Prescription {{ rx.prescription_id }} · MedSafe{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Prescription · {{ rx.full_name }}</h1>
+    <p class="lede">{{ rx.prescribed_on }} · {{ rx.prescriber }} ·
+      <span class="chip {{ 'ok' if rx.status == 'imported' else 'info' }}">{{ rx.status }}</span></p>
+  </div>
+  <a class="small" href="/patients/{{ rx.patient_id }}">Patient profile →</a>
+</div>
+
+<div class="grid k2">
+  <div class="card">
+    <div class="card-head"><h2>Extracted items</h2>
+      <span class="small muted">{{ stats.resolved }} of {{ stats.items }} resolved · {{ stats.with_dose }} with a dose ·
+        {{ stats.needs_review }} flagged</span></div>
+
+    {% if rx.status != 'imported' %}
+    <form method="post" action="/prescriptions/{{ rx.prescription_id }}/confirm">
+    {% endif %}
+    <table>
+      <thead><tr>
+        {% if rx.status != 'imported' %}<th></th>{% endif %}
+        <th>Line</th><th>Matched</th><th>Dose</th><th>Form</th><th>Frequency</th><th>Route</th><th>Duration</th><th>Confidence</th><th>Review</th>
+      </tr></thead>
+      <tbody>
+      {% for i in items %}
+        <tr>
+          {% if rx.status != 'imported' %}
+          <td>{% if i.drug_id %}<input type="checkbox" name="item" value="{{ i.item_id }}" checked>{% endif %}</td>
+          {% endif %}
+          <td class="small">
+            <span class="ar">{{ i.raw_text }}</span>
+            <div class="small muted">line {{ i.line_no }}</div>
+          </td>
+          <td>
+            {% if i.drug_id %}
+              <strong>{{ i.brand_name_en or i.generic_name }}</strong>
+              <div class="small muted">{{ i.generic_name }}{% if i.brand_name_ar %} · <span class="ar">{{ i.brand_name_ar }}</span>{% endif %}</div>
+            {% else %}
+              <span class="chip warn">unresolved</span>
+            {% endif %}
+          </td>
+          <td class="small">{{ i.dose or '—' }}</td>
+          <td class="small">{{ i.form or '—' }}</td>
+          <td class="small">{{ i.frequency or '—' }}</td>
+          <td class="small">{{ i.route or '—' }}</td>
+          <td class="small">{{ i.duration or '—' }}</td>
+          <td class="small">{{ i.confidence }}</td>
+          <td class="small">{{ i.review_note or '' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if rx.status != 'imported' %}
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+        <button type="submit">Confirm and add to medication list</button>
+        <span class="small muted">Unchecked items are skipped. Alerts are re-run after the import.</span>
+      </div>
+    </form>
+    {% else %}
+      <div class="small muted" style="margin-top:10px">Already imported into the medication profile.</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Text as written</h2>
+    <div class="raw-text ar">{{ rx.source_text }}</div>
+    {% if leftovers %}
+      <div class="section-gap"></div>
+      <h3>Tokens not matched to a drug</h3>
+      <table>
+        <tbody>
+        {% for l in leftovers %}
+          <tr><td class="small ar">{{ l.line }}</td><td class="small mono">{{ l.tokens | join(', ') }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <div class="small muted">These stay in the prescription for the pharmacist to resolve by hand; nothing is silently dropped.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
