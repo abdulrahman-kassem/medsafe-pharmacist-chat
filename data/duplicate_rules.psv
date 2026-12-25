@@ -1,0 +1,14 @@
+rule_id|class|severity|message|management
+dup_nsaid|NSAID|major|Two NSAIDs together add gastric, renal and cardiovascular toxicity without extra analgesia.|Stop one NSAID and use paracetamol or a different class for breakthrough pain.
+dup_acei|ACE inhibitor|major|Two ACE inhibitors give no extra blood pressure control but double the risk of hyperkalaemia and kidney injury.|Keep a single ACE inhibitor at the correct dose.
+dup_arb|ARB|major|Two ARBs duplicate the same mechanism and add hyperkalaemia and hypotension risk.|Keep a single ARB.
+dup_ppi|PPI|moderate|Two proton pump inhibitors give no additional acid suppression.|Keep one PPI, once daily before meals.
+dup_ssri|SSRI|major|Two SSRIs together raise serotonin levels and the risk of serotonin syndrome without better control of depression.|Cross-taper under supervision instead of running two SSRIs together.
+dup_statin|Statin|moderate|Two statins duplicate the same mechanism and increase myopathy risk.|Use one statin at the right intensity.
+dup_betablocker|Beta blocker|moderate|Two beta blockers add bradycardia and hypotension risk with no benefit.|Consolidate to one beta blocker.
+dup_corticosteroid|Corticosteroid|moderate|Two systemic corticosteroids add up to a higher total dose and more adverse effects.|Use a single agent at the intended dose.
+dup_macrolide|Macrolide|moderate|Two macrolides duplicate cover and add QT prolongation risk.|Use a single antibiotic.
+dup_fluoroquinolone|Fluoroquinolone|moderate|Two fluoroquinolones duplicate cover and add QT and tendon risk.|Use a single antibiotic.
+dup_anticoagulant|Anticoagulant|contraindicated|Two anticoagulants together carry a high bleeding risk and need a specific switching plan, not concurrent use.|Confirm the intended agent and follow a documented switch protocol.
+dup_benzodiazepine|Benzodiazepine|major|Two benzodiazepines add sedation and respiratory depression risk.|Consolidate to one agent and taper the other.
+dup_antihypertensive_class|Potassium-sparing diuretic|major|Two potassium-sparing diuretics add hyperkalaemia risk.|Use one potassium-sparing agent with potassium monitoring.
