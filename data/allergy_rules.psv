@@ -1,0 +1,16 @@
+allergen_class|drug_class|severity|label|note
+Penicillin|Penicillin|contraindicated|Same class as the recorded penicillin allergy|Do not give any penicillin. Choose a non-beta-lactam alternative.
+Penicillin|Cephalosporin|major|Possible cross-reactivity with cephalosporins|Cross-reactivity is low for later generation cephalosporins but a reaction history should be reviewed before use; consider a non-beta-lactam.
+Cephalosporin|Penicillin|major|Possible cross-reactivity with penicillins|Review the reaction history and consider a non-beta-lactam alternative.
+Sulfonamide|Sulfonamide|contraindicated|Same class as the recorded sulfonamide allergy|Avoid co-trimoxazole and other sulfonamides.
+NSAID|NSAID|contraindicated|Same class as the recorded NSAID allergy|Avoid all NSAIDs; use paracetamol.
+NSAID|Antiplatelet|major|Aspirin is an NSAID and may cross-react|Avoid aspirin unless the reaction was not a true NSAID hypersensitivity, and record the decision.
+Aspirin|NSAID|major|Aspirin allergy implies possible cross-reactivity with other NSAIDs|Avoid non-selective NSAIDs; paracetamol is the safer analgesic.
+Aspirin|Antiplatelet|contraindicated|Same drug class as the recorded aspirin allergy|Do not give aspirin or other salicylates.
+Macrolide|Macrolide|contraindicated|Same class as the recorded macrolide allergy|Avoid all macrolides.
+Fluoroquinolone|Fluoroquinolone|contraindicated|Same class as the recorded fluoroquinolone allergy|Avoid all fluoroquinolones.
+Statin|Statin|major|Same class as the recorded statin allergy|Avoid the whole statin class unless the reaction was intolerance to one agent only.
+ACE inhibitor|ACE inhibitor|contraindicated|Same class as the recorded ACE inhibitor allergy|Avoid all ACE inhibitors; an ARB may be tolerated but needs review.
+ARB|ARB|contraindicated|Same class as the recorded ARB allergy|Avoid all ARBs.
+SSRI|SSRI|major|Same class as the recorded SSRI allergy|Avoid the same SSRI; a different SSRI may be tried only after review.
+Corticosteroid|Corticosteroid|major|Same class as the recorded corticosteroid allergy|Avoid systemic corticosteroids; document the reaction.
