@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MedSafe{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">✚</span>
+    <span class="name">MedSafe</span>
+    <span class="sub">medication safety &amp; interaction review</span>
+  </div>
+  <nav>
+    <a href="/chat">المساعد</a>
+    <a href="/" class="{{ 'on' if active == 'dashboard' else '' }}">Dashboard</a>
+    <a href="/patients" class="{{ 'on' if active == 'patients' else '' }}">Patients</a>
+    <a href="/prescriptions" class="{{ 'on' if active == 'prescriptions' else '' }}">Prescriptions</a>
+    <a href="/alerts" class="{{ 'on' if active == 'alerts' else '' }}">Alerts</a>
+    <a href="/data" class="{{ 'on' if active == 'data' else '' }}">Data</a>
+  </nav>
+  <div class="sample-badge" title="Every number in this app is computed from the loaded sample files. Replace data/ to use a real catalogue.">
+    Sample dataset {{ dataset.version }}
+  </div>
+</header>
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+  <span>MedSafe {{ dataset.version }}</span>
+  <span>{{ dataset.counts.drugs }} substances · {{ dataset.counts.brands }} brands ·
+        {{ dataset.counts.interaction_rules }} interaction rules ·
+        {{ dataset.counts.duplicate_rules }} duplicate rules · {{ dataset.counts.allergy_rules }} cross-reactivity rules</span>
+  <span>Sample data for demonstration. Not a validated clinical reference and not for patient care.</span>
+</footer>
+</body>
+</html>
