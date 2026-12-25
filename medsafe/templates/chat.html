@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d5c4a">
+  <title>مساعد الصيدلي — تداخلات الأدوية</title>
+  <link rel="stylesheet" href="/static/chat.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="8.5" width="19" height="7" rx="3.5"></rect>
+        <path d="M12 8.5v7"></path>
+      </svg>
+    </div>
+    <div class="titles">
+      <h1>مساعد الصيدلي</h1>
+      <p>تداخلات الأدوية بالعربي</p>
+    </div>
+    <a class="board-link" href="/">لوحة المرضى</a>
+  </header>
+
+  <div class="badge-row">
+    <span class="badge">بيانات تجريبية</span>
+    <span class="badge-meta">
+      {{ dataset.counts.drugs }} مادة · {{ dataset.counts.brands }} اسم تجاري ·
+      {{ dataset.counts.interaction_rules }} قاعدة تداخل — مش مرجع طبي
+    </span>
+  </div>
+
+  <main id="chat" class="chat" aria-live="polite" aria-label="المحادثة">
+    <div class="turn bot">
+      <div class="bubble bubble-bot">
+        <p>{{ welcome }}</p>
+      </div>
+      <div class="chips">
+        {% for chip in examples %}
+        <button type="button" class="chip" data-chip="{{ chip }}">{{ chip }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+  <div id="state-strip" class="state-strip" hidden aria-label="الأدوية في المحادثة"></div>
+
+  <form id="composer" class="composer" autocomplete="off">
+    <textarea id="input" rows="1" placeholder="اكتب اسمين أدوية أو الصق سطر روشتة…"
+              aria-label="رسالتك" enterkeyhint="send"></textarea>
+    <button id="send" type="submit" aria-label="إرسال">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H5"></path><path d="M11 6l-6 6 6 6"></path>
+      </svg>
+    </button>
+  </form>
+  <p class="hint">Enter للإرسال · Shift+Enter لسطر جديد · «امسح» تبدأ من جديد</p>
+</div>
+<script src="/static/chat.js"></script>
+</body>
+</html>
