@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Prescriptions · MedSafe{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Prescriptions</h1>
+    <p class="lede">Free text in, structured items out. Arabic and English brand names are matched against the loaded dictionary.</p>
+  </div>
+  <a class="btn" href="/prescriptions/new">Extract a prescription</a>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Date</th><th>Patient</th><th>Prescriber</th><th class="num">Items</th>
+               <th class="num">Resolved</th><th class="num">Flagged</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for p in prescriptions %}
+      <tr>
+        <td class="small">{{ p.prescribed_on }}</td>
+        <td><a href="/patients/{{ p.patient_id }}">{{ p.full_name }}</a>
+            <div class="small muted ar">{{ p.name_ar }}</div></td>
+        <td class="small">{{ p.prescriber }}</td>
+        <td class="num">{{ p.items }}</td>
+        <td class="num">{{ p.resolved }}</td>
+        <td class="num">{{ p.flagged or '—' }}</td>
+        <td><span class="chip {{ 'ok' if p.status == 'imported' else 'info' }}">{{ p.status }}</span></td>
+        <td><a class="small" href="/prescriptions/{{ p.prescription_id }}">Open</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="empty">No prescriptions yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
