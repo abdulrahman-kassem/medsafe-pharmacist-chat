@@ -1,0 +1,4 @@
+class|drug_id|note_ar
+NSAID|paracetamol|مسكن وخافض حرارة من غير تأثير على المعدة أو الصفائح الدموية
+PPI|pantoprazole|مثبط مضخة بروتون أقل تأثيرًا على إنزيم CYP2C19
+Macrolide|azithromycin|ماكروليد أقل تثبيطًا لإنزيم CYP3A4
