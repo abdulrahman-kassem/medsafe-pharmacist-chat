@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Patients · MedSafe{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Patients</h1>
+    <p class="lede">{{ patients|length }} patients, ordered by the worst open alert.</p>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>Patient</th><th>Conditions</th><th>Age / sex</th><th>eGFR</th>
+          <th class="num">Active meds</th><th>Allergies</th><th>Worst open alert</th><th class="num">Open</th></tr>
+    </thead>
+    <tbody>
+    {% for p in patients %}
+      <tr>
+        <td>
+          <a class="patient-link" href="/patients/{{ p.patient_id }}">{{ p.full_name }}</a>
+          <div class="small muted ar">{{ p.name_ar }}</div>
+        </td>
+        <td class="small">{{ p.conditions }}</td>
+        <td>{{ p.age }} / {{ p.sex }}</td>
+        <td class="{{ 'small' if p.egfr and p.egfr < 30 }}">{{ p.egfr }}</td>
+        <td class="num">{{ p.med_count }}</td>
+        <td>{{ p.allergy_count or '—' }}</td>
+        <td>{% if p.worst %}<span class="chip {{ sev_css.get(p.worst) }}">{{ p.worst | sev_label }}</span>{% else %}<span class="chip ok">Clear</span>{% endif %}</td>
+        <td class="num">{{ p.open_alerts }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
