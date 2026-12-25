@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}New prescription · MedSafe{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Extract a prescription</h1>
+    <p class="lede">Paste the prescription as written. Each line is matched to a substance, with dose, form,
+      frequency, route and duration pulled out where they appear.</p>
+  </div>
+</div>
+
+<div class="grid k2">
+  <div class="card">
+    <form method="post" action="/prescriptions/extract">
+      <div class="inline" style="margin-bottom:12px">
+        <label class="field" style="flex:1 1 260px">Patient
+          <select name="patient_id" required>
+            <option value="">Choose a patient…</option>
+            {% for p in patients %}
+            <option value="{{ p.patient_id }}" {{ 'selected' if selected == p.patient_id else '' }}>{{ p.full_name }} · {{ p.name_ar }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field">Date<input type="date" name="prescribed_on"></label>
+        <label class="field" style="flex:1 1 200px">Prescriber<input type="text" name="prescriber" placeholder="Dr ..."></label>
+      </div>
+      <label class="field">Prescription text
+        <textarea name="text" rows="12" placeholder="ماريفان 5 مجم قرص مرة يوميا&#10;Concor 5 mg tab once daily&#10;كلاسيد 500 مجم قرص كل 12 ساعة لمدة 7 أيام"></textarea>
+      </label>
+      <div style="margin-top:12px"><button type="submit">Extract items</button></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>What the extractor reads</h2>
+    <table>
+      <tbody>
+        <tr><td><strong>Drug</strong></td><td class="small">Arabic and English brand names as written in Egypt, plus generic names, with an approximate-match fallback for spelling variation.</td></tr>
+        <tr><td><strong>Dose</strong></td><td class="small">Number plus unit in either script: <span class="mono">500 mg</span>, <span class="mono">٥٠٠ مجم</span>, <span class="mono">1 g</span>.</td></tr>
+        <tr><td><strong>Form</strong></td><td class="small">قرص / كبسولة / شراب / امبول / فيال / نقط / لبوس / مرهم / بخاخ.</td></tr>
+        <tr><td><strong>Frequency</strong></td><td class="small">مرة يوميا، مرتين، كل 8 ساعات، عند اللزوم، قبل النوم; OD, BD, TDS, QID, PRN, q8h.</td></tr>
+        <tr><td><strong>Route</strong></td><td class="small">فم، وريد، عضل، تحت الجلد، موضعي، شرج، استنشاق.</td></tr>
+        <tr><td><strong>Duration</strong></td><td class="small">لمدة 7 أيام، for 5 days.</td></tr>
+      </tbody>
+    </table>
+    <div class="small muted" style="margin-top:10px">
+      Nothing is added to the medication list until you confirm on the next screen. Lines with no recognised
+      drug are kept and flagged, never dropped.
+    </div>
+  </div>
+</div>
+{% endblock %}
