@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Alerts · MedSafe{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Alerts</h1>
+    <p class="lede">{{ alerts|length }} alert(s) matching the filter. Each one carries its mechanism and the management step.</p>
+  </div>
+</div>
+
+<div class="card tight">
+  <form class="toolbar" method="get" action="/alerts">
+    <label class="field">Status
+      <select name="status">
+        {% for s in ['open', 'acknowledged', 'resolved', 'all'] %}
+        <option value="{{ s }}" {{ 'selected' if filters.status == s else '' }}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">Severity
+      <select name="severity">
+        {% for s in ['all', 'contraindicated', 'major', 'moderate', 'minor'] %}
+        <option value="{{ s }}" {{ 'selected' if filters.severity == s else '' }}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">Kind
+      <select name="kind">
+        {% for k in ['all', 'interaction', 'allergy', 'duplicate', 'renal'] %}
+        <option value="{{ k }}" {{ 'selected' if filters.kind == k else '' }}>{{ k }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Filter</button>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Severity</th><th>Patient</th><th>Finding</th><th>Mechanism</th><th>Management</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for a in alerts %}
+      <tr>
+        <td><span class="chip {{ sev_css.get(a.severity) }}">{{ a.severity | sev_label }}</span></td>
+        <td><a href="/patients/{{ a.patient_id }}#interactions">{{ a.full_name }}</a>
+            <div class="small muted">{{ a.kind | kind_label }}</div></td>
+        <td><strong>{{ a.title }}</strong><div class="small muted">{{ a.detail }}</div></td>
+        <td class="small">{{ a.mechanism }}</td>
+        <td class="small">{{ a.management }}</td>
+        <td>
+          {% if a.status == 'acknowledged' %}
+            <span class="chip ok">acknowledged</span>
+            <div class="small muted">{{ a.acknowledged_by }} · {{ a.acknowledged_at }}</div>
+          {% elif a.status == 'resolved' %}
+            <span class="chip ghost">resolved</span>
+          {% else %}
+            <span class="chip warn">open</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if a.status == 'open' %}
+          <form method="post" action="/alerts/{{ a.alert_id }}/acknowledge">
+            <input type="hidden" name="next" value="/alerts?status={{ filters.status }}&severity={{ filters.severity }}&kind={{ filters.kind }}">
+            <input type="text" name="note" placeholder="note" size="12">
+            <button class="tiny" type="submit">Ack</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">No alerts match this filter.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
