@@ -1,0 +1,60 @@
+drug_id,generic_name,name_ar,atc_code,classes,high_alert,notes
+warfarin,Warfarin,وارفارين,B01AA03,Anticoagulant|VKA,1,Narrow therapeutic index. INR monitored.
+aspirin,Aspirin,أسبرين,B01AC06,Antiplatelet|NSAID,0,Low-dose antiplatelet and analgesic doses differ.
+clopidogrel,Clopidogrel,كلوبيدوجريل,B01AC04,Antiplatelet|P2Y12 inhibitor,0,Prodrug activated by CYP2C19.
+ibuprofen,Ibuprofen,إيبوبروفين,M01AE01,NSAID,0,Non-selective COX inhibitor.
+diclofenac,Diclofenac,ديكلوفيناك,M01AB05,NSAID,0,Non-selective COX inhibitor.
+naproxen,Naproxen,نابروكسين,M01AE02,NSAID,0,Long half-life NSAID.
+ketorolac,Ketorolac,كيتورولاك,M01AB15,NSAID,1,Parenteral NSAID. Maximum 5 days.
+paracetamol,Paracetamol,باراسيتامول,N02BE01,Analgesic|Antipyretic,0,Hepatotoxic in overdose.
+tramadol,Tramadol,ترامادول,N02AX02,Opioid|Serotonergic,0,Weak opioid with serotonin reuptake inhibition.
+enalapril,Enalapril,إينالابريل,C09AA02,ACE inhibitor,0,
+captopril,Captopril,كابتوبريل,C09AA01,ACE inhibitor,0,
+losartan,Losartan,لوسارتان,C09CA01,ARB,0,
+spironolactone,Spironolactone,سبيرونولاكتون,C03DA01,Potassium-sparing diuretic|MRA,0,Retains potassium.
+furosemide,Furosemide,فوروسيميد,C03CA01,Loop diuretic,0,Causes potassium loss.
+hydrochlorothiazide,Hydrochlorothiazide,هيدروكلوروثيازيد,C03AA03,Thiazide diuretic,0,
+metoprolol,Metoprolol,ميتوبرولول,C07AB02,Beta blocker,0,
+bisoprolol,Bisoprolol,بيسوبرولول,C07AB07,Beta blocker,0,
+verapamil,Verapamil,فيراباميل,C08DA01,Calcium channel blocker|Non-DHP CCB,0,Negative chronotrope and dromotrope.
+amlodipine,Amlodipine,أملوديبين,C08CA01,Calcium channel blocker|DHP CCB,0,
+digoxin,Digoxin,ديجوكسين,C01AA05,Cardiac glycoside,1,Narrow therapeutic index.
+amiodarone,Amiodarone,أميودارون,C01BD01,Antiarrhythmic|Class III,1,Long half-life. Potent CYP and P-gp inhibitor.
+simvastatin,Simvastatin,سيمفاستاتين,C10AA01,Statin,0,CYP3A4 substrate.
+atorvastatin,Atorvastatin,أتورفاستاتين,C10AA05,Statin,0,CYP3A4 substrate.
+metformin,Metformin,ميتفورمين,A10BA02,Biguanide,0,Renal clearance. Lactic acidosis risk.
+glimepiride,Glimepiride,جليميبيريد,A10BB12,Sulfonylurea,0,Hypoglycaemia risk.
+insulin_glargine,Insulin glargine,أنسولين جلارجين,A10AE04,Insulin,1,Hypoglycaemia risk.
+levothyroxine,Levothyroxine,ليفوثيروكسين,H03AA01,Thyroid hormone,0,Absorption sensitive to food and minerals.
+omeprazole,Omeprazole,أوميبرازول,A02BC01,PPI,0,CYP2C19 inhibitor.
+pantoprazole,Pantoprazole,بانتوبرازول,A02BC02,PPI,0,Weaker CYP2C19 inhibition than omeprazole.
+amoxicillin,Amoxicillin,أموكسيسيلين,J01CA04,Penicillin|Antibiotic,0,
+amoxicillin_clavulanate,Amoxicillin/clavulanate,أموكسيسيلين-كلافولانيك,J01CR02,Penicillin|Antibiotic,0,
+cephalexin,Cephalexin,سيفاليكسين,J01DB01,Cephalosporin|Antibiotic,0,
+azithromycin,Azithromycin,أزيثرومايسين,J01FA10,Macrolide|Antibiotic|QT-prolonging,0,QT prolongation.
+clarithromycin,Clarithromycin,كلاريثرومايسين,J01FA09,Macrolide|Antibiotic|QT-prolonging|CYP3A4 inhibitor,0,Strong CYP3A4 inhibitor.
+ciprofloxacin,Ciprofloxacin,سيبروفلوكساسين,J01MA02,Fluoroquinolone|Antibiotic|QT-prolonging,0,CYP1A2 inhibitor. QT prolongation.
+levofloxacin,Levofloxacin,ليفوفلوكساسين,J01MA12,Fluoroquinolone|Antibiotic|QT-prolonging,0,QT prolongation.
+metronidazole,Metronidazole,ميترونيدازول,J01XD01,Nitroimidazole|Antibiotic,0,CYP2C9 inhibition. Disulfiram-like reaction with alcohol.
+cotrimoxazole,Co-trimoxazole (sulfamethoxazole/trimethoprim),كوتريموكسازول,J01EE01,Sulfonamide|Antibiotic,0,CYP2C9 inhibition and potassium retention.
+fluconazole,Fluconazole,فلوكونازول,J02AC01,Azole antifungal|CYP2C9 inhibitor,0,Potent CYP2C9 and CYP3A4 inhibitor.
+rifampicin,Rifampicin,ريفامبيسين,J04AB02,Antitubercular|CYP inducer,0,Strong enzyme inducer.
+sertraline,Sertraline,سيرترالين,N06AB06,SSRI,0,
+fluoxetine,Fluoxetine,فلوكستين,N06AB03,SSRI|CYP2D6 inhibitor,0,Long half-life.
+citalopram,Citalopram,سيتالوبرام,N06AB04,SSRI|QT-prolonging,0,Dose-dependent QT prolongation.
+amitriptyline,Amitriptyline,أميتريبتيلين,N06AA09,TCA|Anticholinergic|QT-prolonging,0,
+carbamazepine,Carbamazepine,كاربامازيبين,N03AF01,Antiepileptic|CYP inducer,0,Enzyme inducer and narrow therapeutic index.
+allopurinol,Allopurinol,ألوبيورينول,M04AA01,Xanthine oxidase inhibitor,0,
+azathioprine,Azathioprine,أزاثيوبرين,L04AX01,Immunosuppressant|Thiopurine,1,Metabolised by xanthine oxidase and TPMT.
+methotrexate,Methotrexate,ميثوتريكسات,L04AX03,Antimetabolite|Immunosuppressant,1,Renally cleared. Folate antagonist.
+lithium,Lithium carbonate,ليثيوم,N05AN01,Mood stabilizer,1,Narrow therapeutic index. Renally cleared.
+prednisolone,Prednisolone,بريدنيزولون,H02AB07,Corticosteroid,0,
+sildenafil,Sildenafil,سيلدينافيل,G04BE03,PDE5 inhibitor,0,
+isosorbide_dinitrate,Isosorbide dinitrate,ايزوسوربيد ثنائي النترات,C01DA08,Nitrate|Vasodilator,0,
+ondansetron,Ondansetron,أوندانسيترون,A04AA01,Antiemetic|QT-prolonging,0,QT prolongation.
+tizanidine,Tizanidine,تيزانيدين,M03BX02,Muscle relaxant|Alpha-2 agonist,0,CYP1A2 substrate.
+theophylline,Theophylline,ثيوفيلين,R03DA04,Bronchodilator|Xanthine,1,Narrow therapeutic index. CYP1A2 substrate.
+ethinylestradiol_levonorgestrel,Ethinylestradiol/levonorgestrel,حبوب منع الحمل المركبة,G03AA07,Combined oral contraceptive,0,
+calcium_carbonate,Calcium carbonate,كربونات الكالسيوم,A12AA04,Mineral supplement|Antacid,0,Chelates other drugs in the gut.
+ferrous_sulfate,Ferrous sulfate,سلفات الحديدوز,B03AA07,Iron supplement,0,Chelates other drugs in the gut.
+diazepam,Diazepam,ديازيبام,N05BA01,Benzodiazepine,0,Long half-life. Sedation and falls risk in older patients.
