@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Dataset · MedSafe{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Dataset</h1>
+    <p class="lede">Everything the checker knows comes from five files in <span class="mono">data/</span>.
+      Replace them and restart; no code changes.</p>
+  </div>
+  <span class="chip warn">{{ dataset.version }}</span>
+</div>
+
+<div class="grid k2">
+  <div class="card">
+    <h2>Loaded files</h2>
+    <table>
+      <thead><tr><th>File</th><th>Rows</th><th>SHA-256 (first 12)</th></tr></thead>
+      <tbody>
+      {% for f in dataset.files %}
+        <tr><td class="mono">{{ f.name }}</td><td>{{ f.rows }}</td><td class="mono small">{{ f.sha256 }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="small muted" style="margin-top:10px">
+      Counts: {{ dataset.counts.drugs }} substances, {{ dataset.counts.brands }} brands,
+      {{ dataset.counts.interaction_rules }} interaction rules, {{ dataset.counts.duplicate_rules }} duplicate rules,
+      {{ dataset.counts.allergy_rules }} cross-reactivity rules.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Swapping in a real catalogue</h2>
+    <table>
+      <tbody>
+        <tr><td class="mono small">drugs.csv</td><td class="small">drug_id, generic_name, name_ar, atc_code, classes (pipe-separated), high_alert, notes</td></tr>
+        <tr><td class="mono small">brands.csv</td><td class="small">brand_id, brand_name_en, brand_name_ar, drug_id, form, strength, manufacturer, search_terms (pipe-separated aliases)</td></tr>
+        <tr><td class="mono small">interactions.psv</td><td class="small">rule_id, key_a, key_b, severity, onset, mechanism, management, evidence. A key is a drug_id or <span class="mono">class:&lt;label&gt;</span>.</td></tr>
+        <tr><td class="mono small">duplicate_rules.psv</td><td class="small">rule_id, class, severity, message, management</td></tr>
+        <tr><td class="mono small">allergy_rules.psv</td><td class="small">allergen_class, drug_class, severity, label, note</td></tr>
+      </tbody>
+    </table>
+    <div class="small muted" style="margin-top:10px">
+      The loader validates every key on start-up: a brand that points at an unknown substance, or a rule that
+      names an unknown class, stops the app with a message naming the row. Nothing is loaded silently wrong.
+      Then run <span class="mono">python -m medsafe --reset</span> to rebuild the database from the new files.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Interaction rules</h2><span class="small muted">{{ rules|length }} loaded</span></div>
+  <table>
+    <thead><tr><th>Severity</th><th>Rule</th><th>Pair</th><th>Mechanism</th><th>Management</th></tr></thead>
+    <tbody>
+    {% for r in rules %}
+      <tr>
+        <td><span class="chip {{ sev_css.get(r.severity) }}">{{ r.severity | sev_label }}</span></td>
+        <td class="mono small">{{ r.rule_id }}</td>
+        <td class="small">{{ r.key_a }} + {{ r.key_b }}</td>
+        <td class="small">{{ r.mechanism }}</td>
+        <td class="small">{{ r.management }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Brand dictionary</h2><span class="small muted">{{ brands|length }} brands</span></div>
+  <table>
+    <thead><tr><th>Brand</th><th>Arabic</th><th>Substance</th><th>Strength</th><th>Manufacturer</th><th>Classes</th></tr></thead>
+    <tbody>
+    {% for b in brands %}
+      <tr>
+        <td><strong>{{ b.brand_name_en }}</strong></td>
+        <td class="ar">{{ b.brand_name_ar }}</td>
+        <td class="small">{{ b.generic_name }}</td>
+        <td class="small">{{ b.strength }}</td>
+        <td class="small">{{ b.manufacturer }}</td>
+        <td class="small muted">{{ b.classes }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
